@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="uk">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
+  <meta name="theme-color" content="#111318">
+  <meta name="description" content="Мобільний AR-проєктор для перемальовування зображень на папір.">
+  <title>Trace Projector</title>
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main class="app">
+    <header class="topbar">
+      <div class="brand"><span class="brand-mark">✳</span><span>TRACE <b>PROJECTOR</b></span></div>
+      <button id="helpBtn" class="icon-btn" aria-label="Інструкція">?</button>
+    </header>
+
+    <section class="stage-wrap">
+      <div id="stage" class="stage">
+        <video id="camera" autoplay playsinline muted></video>
+        <div id="cameraPlaceholder" class="camera-placeholder">
+          <div class="camera-symbol">⌁</div>
+          <strong>Камера вимкнена</strong>
+          <span>Увімкни камеру, щоб бачити папір під зображенням</span>
+        </div>
+        <img id="overlay" alt="Зображення для перемальовування" draggable="false">
+        <div id="stageHint" class="stage-hint">Завантаж зображення та ввімкни камеру</div>
+      </div>
+      <div class="stage-actions">
+        <button id="cameraBtn" class="primary">Увімкнути камеру</button>
+        <button id="flipBtn" class="secondary" disabled>↻ Перевернути камеру</button>
+      </div>
+    </section>
+
+    <section class="panel">
+      <div class="panel-head">
+        <h1>Зображення</h1>
+        <label class="upload-btn" for="imageInput">＋ Обрати фото</label>
+        <input id="imageInput" type="file" accept="image/*" hidden>
+      </div>
+      <p id="fileName" class="file-name">Фото ще не вибране</p>
+
+      <div class="control">
+        <div class="control-label"><label for="opacity">Прозорість</label><output id="opacityValue">50%</output></div>
+        <input id="opacity" type="range" min="5" max="100" value="50">
+      </div>
+      <div class="control">
+        <div class="control-label"><label for="scale">Розмір</label><output id="scaleValue">100%</output></div>
+        <input id="scale" type="range" min="20" max="250" value="100">
+      </div>
+      <div class="control">
+        <div class="control-label"><label for="rotation">Поворот</label><output id="rotationValue">0°</output></div>
+        <input id="rotation" type="range" min="-180" max="180" value="0">
+      </div>
+      <div class="quick-actions">
+        <button id="rotateLeft" class="secondary" disabled>↶ 90°</button>
+        <button id="rotateRight" class="secondary" disabled>↷ 90°</button>
+        <button id="resetBtn" class="secondary" disabled>Скинути позицію</button>
+      </div>
+      <p class="tip">Перетягуй зображення пальцем по екрану, щоб розмістити його над потрібною ділянкою паперу.</p>
+    </section>
+
+    <footer>Зображення обробляється у браузері. Цей застосунок не має власного сервера для завантаження фото.</footer>
+  </main>
+
+  <dialog id="helpDialog">
+    <div class="dialog-head"><h2>Як користуватися</h2><button id="closeHelp" class="icon-btn">×</button></div>
+    <ol>
+      <li>Натисни «Увімкнути камеру» та дозволь доступ.</li>
+      <li>Постав телефон на підставку так, щоб камера бачила папір.</li>
+      <li>Обери фото з галереї.</li>
+      <li>Зменш прозорість, зміни розмір і поверни зображення.</li>
+      <li>Перетягни його на потрібне місце. Малюй, дивлячись на екран.</li>
+    </ol>
+    <p>Порада: зафіксуй телефон над папером. Не тримай його в руці під час обведення.</p>
+  </dialog>
+  <script src="app.js"></script>
+</body>
+</html>
